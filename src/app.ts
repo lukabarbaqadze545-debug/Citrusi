@@ -531,6 +531,8 @@ document.addEventListener('click', event => {
   }
   if (d.import !== undefined) root.querySelector<HTMLInputElement>('#request-import')?.click()
   if (d.ad !== undefined) adForm(selectedBrand)
+  if (d.citrusQuiz === 'music' || d.citrusQuiz === 'film') startCitrusQuiz(d.citrusQuiz)
+  if (d.citrusQuizBack !== undefined) previousCitrusQuestion()
   if (d.category !== undefined) {
     root.querySelector('[data-category][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false')
     target.setAttribute('aria-pressed', 'true')
@@ -652,6 +654,10 @@ document.addEventListener('change', event => {
 document.addEventListener('submit', event => {
   const form = event.target as HTMLFormElement
   event.preventDefault()
+  if (form.id === 'citrus-quiz-step') {
+    submitCitrusQuestion(form)
+    return
+  }
   const data = new FormData(form)
   if (form.id === 'ad-form') sendRequest(form)
   if (form.id === 'quiz-form' || form.id === 'poll-form') {

@@ -63,7 +63,7 @@ function citrusHome() {
       </div>
     </section>
     <div class="shell citrus-discover-grid">
-      <section id="engagement" class="citrus-participate" aria-label="ქვიზი და გამოკითხვა">${citrusParticipation()}</section>
+      <section id="engagement" class="citrus-participate" aria-label="ქვიზები და გამოკითხვა">${citrusParticipation()}</section>
       <section id="popular" class="citrus-popular" aria-label="პოპულარული მასალები">${popularSection('citrus', 4)}</section>
     </div>
     <div class="shell citrus-body-flow">
@@ -75,7 +75,8 @@ function citrusHome() {
   </main>${bottom('citrus')}${citrusDock()}`
 }
 function citrusParticipation() {
-  return `<div class="section-title"><h2>ქვიზი და გამოკითხვა</h2><span class="section-note">ციტრუსის სადემონსტრაციო კითხვები</span></div>${engagementForms('citrus')}`
+  return `<div class="section-title"><h2>ქვიზები და გამოკითხვა</h2><span class="section-note">სადემონსტრაციო კონტენტი</span></div>
+    ${citrusQuizGallery()}${engagementPoll('citrus')}`
 }
 function citrusTopicPage(category: string) {
   const valid = citrusCategories.includes(category as Category)

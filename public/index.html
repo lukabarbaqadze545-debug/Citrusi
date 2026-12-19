@@ -798,6 +798,45 @@ body[data-theme="citrus"] #app :focus-visible { scroll-margin-bottom: 76px; }
   }
   [data-theme="citrus"] .site-nav.open { display: flex; }
 }
+
+.citrus-quiz-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 10px; }
+.citrus-quiz-card { display: flex; flex-direction: column; overflow: hidden; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; }
+.citrus-quiz-card > img { aspect-ratio: 2.38; height: auto; object-position: center 48%; }
+.citrus-quiz-card:nth-child(2) > img { object-position: center 64%; }
+.citrus-quiz-copy { display: flex; flex-direction: column; align-items: start; flex: 1; gap: 5px; padding: 11px 12px 12px; }
+.citrus-quiz-copy h3 { font-size: clamp(17px, 1.55vw, 22px); letter-spacing: -.02em; line-height: 1.25; }
+.citrus-quiz-copy p { flex: 1; color: var(--muted); font-size: 13px; }
+.citrus-quiz-start.button { margin-top: 4px; background: var(--portal-orange); color: #351808; font-weight: 700; }
+.citrus-quiz-start.button:hover { background: #ffa856; }
+.citrus-slice {
+  flex: 0 0 19px; width: 19px; height: 19px; border-radius: 50%; border: 2px solid #fff0d6;
+  background: repeating-conic-gradient(#fff0d6 0deg 8deg, #db590b 8deg 60deg);
+}
+.citrus-quiz-head .eyebrow { padding-right: 30px; }
+.citrus-quiz-progress { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.citrus-quiz-progress progress { width: min(190px, 100%); height: 9px; accent-color: var(--accent); }
+.citrus-quiz-flow { padding: 15px 22px 20px; }
+.citrus-quiz-flow fieldset { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.citrus-quiz-flow legend { font-weight: 700; font-size: clamp(15px, 3.1vw, 19px); line-height: 1.4; margin-bottom: 9px; padding: 0; }
+.citrus-quiz-flow label {
+  display: flex; align-items: center; gap: 9px; min-height: 43px; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--surface); cursor: pointer;
+}
+.citrus-quiz-flow label:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.citrus-quiz-flow label input[type="radio"] { width: 16px; height: 16px; min-height: 0; padding: 0; margin: 0; flex: 0 0 16px; accent-color: var(--accent); }
+.citrus-quiz-flow .form-end { flex-wrap: wrap; align-items: center; gap: 7px; }
+.citrus-quiz-flow .form-end .button { width: auto; }
+.citrus-quiz-flow .form-end .citrus-quiz-start { margin-top: 0; }
+.citrus-quiz-result > p { font-size: 15px; }
+.citrus-quiz-review summary { cursor: pointer; font-weight: 700; color: var(--accent-ink); }
+.citrus-quiz-review ol { margin-block: 6px; padding-inline-start: 23px; }
+.citrus-quiz-review li + li { margin-top: 6px; }
+.citrus-quiz-review p { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 580px) {
+  .citrus-quiz-gallery { grid-template-columns: minmax(0, 1fr); }
+  .citrus-quiz-flow { padding-inline: 14px; }
+}
 </style>
 </head>
 <body data-theme="citrus">
@@ -1211,13 +1250,18 @@ function engagementForms(brand) {
       <form class="interaction-card" id="quiz-form"><h3>ქვიზი</h3><fieldset><legend>${data.question}</legend>
         ${data.answers.map((answer, i) => `<label><input type="radio" name="choice" value="${i}" required ${activity.quiz === i ? 'checked' : ''} ${activity.quiz !== undefined ? 'disabled' : ''}> ${answer}</label>`).join('')}</fieldset>
         ${activity.quiz === undefined ? '<button class="button button-outline" type="submit">პასუხის შემოწმება</button>' : `<p role="status"><strong>${activity.quiz === data.correct ? 'სწორია.' : 'სხვა პასუხია სწორი.'}</strong> ${data.reason}</p>`}</form>
-      <form class="interaction-card" id="poll-form"><h3>გამოკითხვა</h3><fieldset><legend>${data.poll}</legend>
-        ${data.choices.map((answer, i) => `<label><input type="radio" name="choice" value="${i}" required ${activity.vote === i ? 'checked' : ''} ${activity.vote !== undefined ? 'disabled' : ''}> ${answer}</label>`).join('')}</fieldset>
-        ${activity.vote === undefined ? '<button class="button button-outline" type="submit">ხმის მიცემა</button>' : `<p role="status"><strong>ხმა ჩათვლილია.</strong> ამ ბრაუზერის არჩევანი — ${data.choices[activity.vote]}.</p>`}</form>
+      ${engagementPoll(brand)}
     </div>`;
 }
 function engagementSection(brand) {
     return popularSection(brand) + engagementForms(brand);
+}
+function engagementPoll(brand) {
+    const data = activities[brand];
+    const activity = activityFor(brand);
+    return `<form class="interaction-card" id="poll-form"><h3>გამოკითხვა</h3><fieldset><legend>${data.poll}</legend>
+        ${data.choices.map((answer, i) => `<label><input type="radio" name="choice" value="${i}" required ${activity.vote === i ? 'checked' : ''} ${activity.vote !== undefined ? 'disabled' : ''}> ${answer}</label>`).join('')}</fieldset>
+        ${activity.vote === undefined ? '<button class="button button-outline" type="submit">ხმის მიცემა</button>' : `<p role="status"><strong>ხმა ჩათვლილია.</strong> ამ ბრაუზერის არჩევანი — ${data.choices[activity.vote]}.</p>`}</form>`;
 }
 const citrusCategories = ['music', 'pop', 'cinema', 'sport', 'tech', 'curious'];
 const citrusTopic = (category) => '#citrus/topic/' + category;
@@ -1284,7 +1328,7 @@ function citrusHome() {
       </div>
     </section>
     <div class="shell citrus-discover-grid">
-      <section id="engagement" class="citrus-participate" aria-label="ქვიზი და გამოკითხვა">${citrusParticipation()}</section>
+      <section id="engagement" class="citrus-participate" aria-label="ქვიზები და გამოკითხვა">${citrusParticipation()}</section>
       <section id="popular" class="citrus-popular" aria-label="პოპულარული მასალები">${popularSection('citrus', 4)}</section>
     </div>
     <div class="shell citrus-body-flow">
@@ -1296,7 +1340,8 @@ function citrusHome() {
   </main>${bottom('citrus')}${citrusDock()}`;
 }
 function citrusParticipation() {
-    return `<div class="section-title"><h2>ქვიზი და გამოკითხვა</h2><span class="section-note">ციტრუსის სადემონსტრაციო კითხვები</span></div>${engagementForms('citrus')}`;
+    return `<div class="section-title"><h2>ქვიზები და გამოკითხვა</h2><span class="section-note">სადემონსტრაციო კონტენტი</span></div>
+    ${citrusQuizGallery()}${engagementPoll('citrus')}`;
 }
 function citrusTopicPage(category) {
     const valid = citrusCategories.includes(category);
@@ -1317,6 +1362,144 @@ function citrusRelated(article) {
         return '';
     return `<section class="citrus-related" aria-labelledby="citrus-related-title"><div class="section-title"><h2 id="citrus-related-title">დაკავშირებული მასალები</h2><span class="section-note">სადემონსტრაციო მასალები</span></div>
     <div class="story-grid">${cards.map(storyCard).join('')}</div></section>`;
+}
+const musicQuestions = [
+    { question: 'რას ნიშნავს BPM მუსიკაში?', choices: ['დარტყმებს წუთში', 'სიმღერის ხანგრძლივობას', 'ხმების რაოდენობას'], correct: 0, info: 'BPM ტემპს ზომავს წუთში დარტყმების რაოდენობით.' },
+    { question: 'რას ვუწოდებთ ორი შემსრულებლის ერთობლივ შესრულებას?', choices: ['სოლოს', 'ტრიოს', 'დუეტს'], correct: 2, info: 'დუეტი ორი მომღერლის ან ორი ინსტრუმენტალისტის შესრულებაა.' },
+    { question: 'რომელი ხელსაწყო გვეხმარება თანაბარი ტემპის შენარჩუნებაში?', choices: ['მიკროფონი', 'მეტრონომი', 'გამაძლიერებელი'], correct: 1, info: 'მეტრონომი არჩეულ ტემპში თანაბარ დარტყმებს გამოსცემს.' },
+    { question: 'რას ვუწოდებთ ფილმში გამოყენებული მუსიკის ერთობლიობას?', choices: ['საუნდტრეკს', 'მისამღერს', 'იმპროვიზაციას'], correct: 0, info: 'საუნდტრეკში შეიძლება მოხვდეს ფილმისთვის დაწერილი და უკვე არსებული მუსიკა.' },
+    { question: 'რომელი წყვილი აღწერს დაბალი და მაღალი რეგისტრის ხმებს?', choices: ['ტემპი და პაუზა', 'დუეტი და ტრიო', 'ბასი და სოპრანო'], correct: 2, info: 'ბასი დაბალ, სოპრანო კი მაღალ ხმოვან რეგისტრს აღნიშნავს.' }
+];
+const filmQuestions = [
+    { question: 'შენი ფილმი ძველი კინოთეატრის კართან იწყება. რას აკეთებ?', choices: [
+            ['კარზე უცნაურ წარწერას ვაკვირდები', 'detective'],
+            ['კარს ვაღებ და უცნობ დარბაზში შევდივარ', 'traveler'],
+            ['ფოიეში ყველას ვუხმობ და ერთად შევდივართ', 'star'],
+            ['ვჩერდები და ამ ადგილის ამბავს წარმოვიდგენ', 'storyteller']
+        ] },
+    { question: 'ჯიბეში მხოლოდ ერთი ნივთის ადგილი გაქვს. რას წაიღებ?', choices: [
+            ['რუკას, რომელზეც ერთი გზა აკლია', 'traveler'],
+            ['პატარა რვეულს დაუმთავრებელი ამბებით', 'storyteller'],
+            ['უცნობ გასაღებს ნომრიანი იარლიყით', 'detective'],
+            ['ჯიბის ფარანს სცენის გასანათებლად', 'star']
+        ] },
+    { question: 'რა უნდა ჟღერდეს შენს პირველ კადრში?', choices: [
+            ['ენერგიული სიმღერა, რომელსაც მთელი ოთახი აჰყვება', 'star'],
+            ['ჩუმი ფორტეპიანო და ფანჯარაზე წვიმა', 'storyteller'],
+            ['მოკლე ბასი და გაურკვეველი ნაბიჯები', 'detective'],
+            ['გზის ხმები და მზარდი რიტმი', 'traveler']
+        ] },
+    { question: 'გადამწყვეტ მომენტში შენი გმირი როგორ იქცევა?', choices: [
+            ['ყველასგან გამორჩენილ მინიშნებას აერთიანებს', 'detective'],
+            ['მეგობარს ბოლომდე უსმენს', 'storyteller'],
+            ['უცნობ მარშრუტს ირჩევს', 'traveler'],
+            ['გუნდის წინ დგება და მოქმედებას იწყებს', 'star']
+        ] },
+    { question: 'როგორ დასრულდება ფილმი?', choices: [
+            ['გმირი ძველ ამბავს ახალ დასასრულს უწერს', 'storyteller'],
+            ['ბოლო მინიშნება ყველაფერს თავის ადგილზე სვამს', 'detective'],
+            ['სინათლე ინთება და მთელი დარბაზი ტაშს უკრავს', 'star'],
+            ['ახალი გზა იწყება და ტიტრები მოძრაობაში ჩნდება', 'traveler']
+        ] }
+];
+const filmRoles = {
+    detective: { name: 'დეტალების დეტექტივი', text: 'კადრის კიდეზეც ამჩნევ იმას, რაც სხვებს გამოეპარათ. შენი გმირი პასუხს პოულობს მაშინ, როცა ყველა ყურადღებას სხვა მხარეს აქცევს.' },
+    traveler: { name: 'დაუგეგმავი მოგზაური', text: 'შენს ფილმში ყველაზე კარგი ეპიზოდი გადახვევის შემდეგ იწყება. შენი გმირი უცნობ გზას ირჩევს და იქ აღმოაჩენს მთავარ ამბავს.' },
+    star: { name: 'სცენის ვარსკვლავი', text: 'შენს გმირს შეუძლია ოთახის განწყობა ერთი იდეით შეცვალოს. ფინალურ სცენაში სხვებსაც აძლევს შანსს, ყურადღების ცენტრში აღმოჩნდნენ.' },
+    storyteller: { name: 'ჩუმი მთხრობელი', text: 'შენი გმირი დიდ ამბავს პატარა დეტალში პოულობს. როცა ყველა წავა, სწორედ შენ გახსოვს ის ერთი ფრაზა, რომელმაც სცენა შეცვალა.' }
+};
+const citrusQuizCards = {
+    music: { name: 'რამდენად კარგად იცნობ მუსიკას?', kind: 'ცოდნის ტესტი', intro: 'ტემპიდან საუნდტრეკამდე. შეამოწმე, რას იცნობ იმ მუსიკიდან, რომელსაც ყოველდღე უსმენ.', image: 'citrus' },
+    film: { name: 'რომელი ფილმის პერსონაჟი ხარ?', kind: 'გასართობი ქვიზი', intro: 'აირჩიე გზა, საუნდტრეკი და ფინალი. შენი პასუხები გამოგონილ კინოპერსონაჟს შექმნის.', image: 'citrus-cinema' }
+};
+let citrusQuizAttempt;
+const citrusQuizButton = (id, label) => `<button class="button primary citrus-quiz-start" type="button" data-citrus-quiz="${id}"><i class="citrus-slice" aria-hidden="true"></i> ${label}</button>`;
+const quizQuestions = (id) => id === 'music' ? musicQuestions : filmQuestions;
+function citrusQuizGallery() {
+    return `<div class="citrus-quiz-gallery">${['music', 'film'].map(id => {
+        const card = citrusQuizCards[id];
+        return `<article class="citrus-quiz-card"><img src="${image(card.image)}" alt="" width="640" height="280" loading="lazy">
+      <div class="citrus-quiz-copy"><div class="eyebrow">${card.kind} · ${quizQuestions(id).length} კითხვა</div>
+      <h3>${card.name}</h3><p>${card.intro}</p>${citrusQuizButton(id, 'ტესტის დაწყება')}</div></article>`;
+    }).join('')}</div>`;
+}
+function startCitrusQuiz(id) {
+    citrusQuizAttempt = { id, step: 0, answers: [] };
+    showCitrusQuestion();
+}
+function showCitrusQuestion() {
+    const attempt = citrusQuizAttempt;
+    if (!attempt)
+        return;
+    const { id, step, answers } = attempt;
+    const count = quizQuestions(id).length;
+    const card = citrusQuizCards[id];
+    const question = id === 'music' ? musicQuestions[step].question : filmQuestions[step].question;
+    const choices = id === 'music' ? musicQuestions[step].choices : filmQuestions[step].choices.map(([label]) => label);
+    openModal(`<div class="modal-head citrus-quiz-head">${modalClose()}
+      <span class="eyebrow">${card.kind}</span><h2 id="modal-title" tabindex="-1">${card.name}</h2>
+      <div class="citrus-quiz-progress"><span>კითხვა ${step + 1} / ${count}</span><progress aria-label="ქვიზის პროგრესი" value="${step + 1}" max="${count}"></progress></div></div>
+    <form id="citrus-quiz-step" class="citrus-quiz-flow">
+      <fieldset><legend>${question}</legend>
+      ${choices.map((choice, index) => `<label><input type="radio" name="choice" value="${index}" ${answers[step] === index ? 'checked' : ''} required><span>${choice}</span></label>`).join('')}
+      </fieldset><div class="form-end">
+        ${step > 0 ? '<button class="button button-outline" type="button" data-citrus-quiz-back>წინა კითხვა</button>' : ''}
+        <button class="button primary" type="submit">${step + 1 === count ? 'შედეგის ნახვა' : 'შემდეგი კითხვა'} ${icon('arrows', 16)}</button>
+      </div>
+    </form>`);
+    modal.querySelector('#modal-title')?.focus();
+}
+function previousCitrusQuestion() {
+    if (!citrusQuizAttempt || citrusQuizAttempt.step === 0)
+        return;
+    const choice = modal.querySelector('#citrus-quiz-step input:checked');
+    if (choice)
+        citrusQuizAttempt.answers[citrusQuizAttempt.step] = Number(choice.value);
+    citrusQuizAttempt.step--;
+    showCitrusQuestion();
+}
+function submitCitrusQuestion(form) {
+    const attempt = citrusQuizAttempt;
+    const value = new FormData(form).get('choice');
+    if (!attempt || typeof value !== 'string' || !/^[0-3]$/.test(value))
+        return;
+    const answer = Number(value);
+    const max = quizQuestions(attempt.id)[attempt.step].choices.length;
+    if (answer >= max)
+        return;
+    attempt.answers[attempt.step] = answer;
+    if (attempt.step + 1 < quizQuestions(attempt.id).length) {
+        attempt.step++;
+        showCitrusQuestion();
+    }
+    else {
+        recordActivity('citrus', entry => { entry.quiz ??= 0; });
+        showCitrusResult(attempt.id, attempt.answers);
+    }
+}
+function showCitrusResult(id, answers) {
+    const card = citrusQuizCards[id];
+    let headline;
+    let copy;
+    if (id === 'music') {
+        const score = musicQuestions.filter((question, index) => question.correct === answers[index]).length;
+        headline = `${score} / ${musicQuestions.length} სწორი პასუხი`;
+        copy = `<details class="citrus-quiz-review"><summary>პასუხების ნახვა</summary><ol>${musicQuestions.map((question, index) => `<li><strong>${answers[index] === question.correct ? 'სწორია' : 'სწორი პასუხი'} · ${question.choices[question.correct]}</strong><p>${question.info}</p></li>`).join('')}</ol></details>`;
+    }
+    else {
+        const votes = answers.map((answer, index) => filmQuestions[index].choices[answer][1]);
+        const counts = new Map();
+        for (const role of votes)
+            counts.set(role, (counts.get(role) ?? 0) + 1);
+        const winner = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+        headline = filmRoles[winner].name;
+        copy = `<p>${filmRoles[winner].text}</p>`;
+    }
+    openModal(`<div class="modal-head citrus-quiz-head">${modalClose()}
+    <span class="eyebrow">${card.kind} · შედეგი</span><h2 tabindex="-1" id="modal-title">${headline}</h2></div>
+    <div class="citrus-quiz-flow citrus-quiz-result">${copy}
+    <div class="form-end">${citrusQuizButton(id, 'ხელახლა დაწყება')}<button type="button" class="button button-outline" data-close>დასრულება</button></div></div>`);
+    modal.querySelector('#modal-title')?.focus();
 }
 const advertiserLabel = (id) => id ? advertisers[id] : 'დამკვეთი მიუთითებელი';
 let editorBrand = deployment.brand;
@@ -1949,6 +2132,10 @@ document.addEventListener('click', event => {
         root.querySelector('#request-import')?.click();
     if (d.ad !== undefined)
         adForm(selectedBrand);
+    if (d.citrusQuiz === 'music' || d.citrusQuiz === 'film')
+        startCitrusQuiz(d.citrusQuiz);
+    if (d.citrusQuizBack !== undefined)
+        previousCitrusQuestion();
     if (d.category !== undefined) {
         root.querySelector('[data-category][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
         target.setAttribute('aria-pressed', 'true');
@@ -2095,6 +2282,10 @@ document.addEventListener('change', event => {
 document.addEventListener('submit', event => {
     const form = event.target;
     event.preventDefault();
+    if (form.id === 'citrus-quiz-step') {
+        submitCitrusQuestion(form);
+        return;
+    }
     const data = new FormData(form);
     if (form.id === 'ad-form')
         sendRequest(form);

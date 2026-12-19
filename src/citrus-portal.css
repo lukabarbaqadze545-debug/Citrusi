@@ -1,0 +1,148 @@
+[data-theme="citrus"] {
+  --portal-orange: #f58c36;
+  --portal-dark: #301910;
+}
+[data-theme="citrus"] .site-nav { gap: clamp(10px, 2vw, 27px); }
+[data-theme="citrus"] .station-header { border-bottom: 0; }
+[data-theme="citrus"] .station-inner { min-height: 70px; }
+.citrus-topics { background: var(--surface); border-block: 1px solid var(--line); }
+.citrus-topics .shell { display: flex; gap: 5px; align-items: center; overflow-x: auto; scrollbar-width: thin; }
+.citrus-topics a {
+  flex: 0 0 auto; padding: 8px 13px; margin-block: 5px; border-radius: 5px;
+  color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.citrus-topics a:hover, .citrus-topics a[aria-current] { background: var(--accent-soft); color: var(--accent-ink); }
+.citrus-topics a:focus-visible { outline-offset: -3px; }
+
+.citrus-front { padding-top: 21px; }
+.citrus-front-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 11px; }
+.citrus-front-head h1 { font-size: clamp(28px, 4.2vw, 52px); line-height: 1.15; letter-spacing: -.055em; }
+.citrus-demo { color: var(--accent-ink); font-weight: 700; font-size: 11px; background: var(--accent-soft); padding: 3px 7px; border-radius: 4px; }
+.citrus-front-grid { display: grid; grid-template-columns: minmax(0, 1.63fr) minmax(0, .85fr) minmax(0, .79fr); gap: 12px; align-items: stretch; }
+.citrus-cover { background: var(--portal-dark); color: #fff9ef; position: relative; isolation: isolate; display: flex; align-items: end; overflow: hidden; border-radius: 13px; min-width: 0; }
+.citrus-cover img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; transition: transform .25s ease; }
+.citrus-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#170d08f2 2%,#2011089c 39%,transparent 76%); z-index: -1; }
+.citrus-cover:hover img { transform: scale(1.03); }
+.citrus-cover:focus-visible { outline-offset: 3px; }
+.citrus-cover-lead { min-height: 404px; }
+.citrus-cover-lead img { object-position: 47% 52%; }
+.citrus-cover-copy { position: relative; padding: 13px 14px 15px; display: grid; gap: 5px; }
+.citrus-cover-lead .citrus-cover-copy { padding: 20px 24px 23px; gap: 7px; }
+.citrus-cover-copy strong { font-size: clamp(15px, 1.58vw, 22px); line-height: 1.26; letter-spacing: -.025em; }
+.citrus-cover-lead .citrus-cover-copy strong { font-size: clamp(25px, 3.45vw, 48px); line-height: 1.13; letter-spacing: -.05em; }
+.citrus-cover-tag { color: #38190b; background: #ffb06a; border-radius: 4px; padding: 2px 6px; width: fit-content; font-weight: 700; font-size: 10px; }
+.citrus-secondary { display: grid; grid-template-rows: 1fr 1fr; gap: 11px; }
+.citrus-secondary:empty { display: none; }
+
+.citrus-latest { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--portal-orange); border-radius: 12px; display: flex; flex-direction: column; min-width: 0; }
+.citrus-latest-head { padding: 12px 14px 7px; }
+.citrus-latest-head h2 { font-size: 23px; line-height: 1.19; letter-spacing: -.035em; }
+.citrus-latest-head > span { color: var(--muted); font-size: 11px; }
+.citrus-latest ol { list-style: none; margin: 0; padding: 0 14px; flex: 1; display: grid; }
+.citrus-latest li + li { border-top: 1px solid var(--line); }
+.citrus-latest li a { display: grid; gap: 2px; padding-block: 6px 7px; line-height: 1.37; }
+.citrus-latest li a:hover strong { color: var(--accent-ink); }
+.citrus-latest li strong { font-size: clamp(12px, 1.04vw, 15px); }
+.citrus-item-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 10px; font-weight: 700; color: var(--accent-ink); }
+.citrus-item-meta time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.citrus-latest > .text-link { margin: 8px 14px 10px; font-size: 12px; }
+
+.citrus-discover-grid { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 15px; padding-block: 22px 18px; }
+.citrus-participate, .citrus-popular { min-width: 0; padding: 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); }
+.citrus-participate { background: var(--soft); }
+.citrus-discover-grid .section-title { align-items: baseline; flex-wrap: wrap; padding-bottom: 7px; margin-bottom: 10px; gap: 3px 7px; }
+.citrus-discover-grid .section-title h2 { font-size: clamp(17px, 2.3vw, 26px); }
+.citrus-participate .interaction-card { border-radius: 9px; }
+.citrus-participate .interaction-card input[type="radio"] {
+  width: 16px; height: 16px; min-height: 0; padding: 0; margin: 2px 3px 0 0; flex: 0 0 16px;
+}
+.citrus-participate .interaction-card h3 { color: var(--accent-ink); margin: 0; font-size: 13px; font-weight: 700; }
+.citrus-popular .popular-list { margin-bottom: 0; gap: 0; }
+.citrus-popular .popular-list li { padding: 8px 0; }
+.citrus-popular .popular-list li + li { border-top: 1px solid var(--line); }
+.citrus-popular .popular-list li::marker { color: var(--accent-ink); font-weight: 700; }
+.citrus-popular .popular-list .text-link { display: inline; color: var(--ink); }
+.citrus-popular .popular-list .text-link svg { vertical-align: text-bottom; color: var(--accent-ink); }
+
+.citrus-body-flow { display: grid; gap: 24px; padding-bottom: 28px; }
+.citrus-shelf .section-title h2, .citrus-related .section-title h2, .citrus-archive .section-title h2 { font-size: clamp(20px, 2.5vw, 32px); }
+.citrus-shelf .section-title { flex-wrap: wrap; }
+.citrus-portal .story, .citrus-related .story, .citrus-topic-page .story { border-radius: 12px; }
+.citrus-portal .story-image, .citrus-related .story-image, .citrus-topic-page .story-image { aspect-ratio: 1.92; }
+.citrus-portal .story-body, .citrus-related .story-body, .citrus-topic-page .story-body { min-height: 80px; }
+.citrus-portal .story-title, .citrus-related .story-title, .citrus-topic-page .story-title { font-size: clamp(16px, 1.92vw, 24px); letter-spacing: -.025em; }
+.citrus-archive .discovery { margin-bottom: 12px; }
+.citrus-ad { display: flex; justify-content: space-between; align-items: center; gap: 10px 15px; padding: 13px 16px; background: #ffe7d3; border: 1px solid #e4ad88; border-left: 4px solid var(--portal-orange); border-radius: 10px; }
+.citrus-ad-label { display: inline-block; color: #4d2717; background: #ffd2ad; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.citrus-ad h2 { font-size: clamp(16px, 2.1vw, 24px); margin: 4px 0 2px; line-height: 1.28; }
+.citrus-ad p { color: var(--muted); font-size: 13px; }
+.citrus-ad .button { flex: 0 0 auto; }
+.citrus-ad-compact { margin-top: 19px; }
+.citrus-related { margin-top: 27px; }
+.citrus-topic-page { padding-block: 20px 40px; }
+.citrus-topic-page .citrus-front-head { margin-top: 10px; }
+[data-theme="citrus"] .editorial-page, [data-theme="citrus"] .offer-page { padding-top: 22px; }
+
+.citrus-dock { position: fixed; z-index: 4; bottom: 0; inset-inline: 0; padding-bottom: env(safe-area-inset-bottom); background: #301910; color: #fff5e6; border-top: 1px solid #7c4728; box-shadow: 0 -6px 18px #45200c22; }
+.citrus-dock .player { background: transparent; min-height: 66px; padding: 7px 0; border: 0; box-shadow: none; }
+.citrus-dock .play-main { width: 46px; height: 46px; background: var(--portal-orange); color: #2d1408; }
+.citrus-dock .play-main:hover { background: #ffaf67; }
+.citrus-dock .track-status { color: #ffd4ae; }
+.citrus-dock .volume { color: #ffcf9e; }
+[data-theme="citrus"] #app:has(.citrus-dock) { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
+body[data-theme="citrus"] #app :focus-visible { scroll-margin-bottom: 76px; }
+[data-theme="citrus"] .notice { bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 900px) {
+  .citrus-front-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .citrus-cover-lead { min-height: 355px; }
+  .citrus-latest { grid-column: 1 / -1; }
+  .citrus-latest ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .citrus-latest li + li { border-top: 0; }
+  .citrus-latest li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .citrus-discover-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
+@media (max-width: 650px) {
+  .citrus-topics .shell {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch;
+    gap: 2px 3px; overflow: visible; padding-block: 4px;
+  }
+  .citrus-topics a {
+    display: grid; place-content: center; min-height: 28px; margin: 0; padding: 3px 2px;
+    text-align: center; white-space: normal; font-size: 11px; line-height: 1.3;
+  }
+  .citrus-front { padding-top: 14px; }
+  .citrus-front-grid, .citrus-discover-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .citrus-cover-lead { min-height: 284px; }
+  .citrus-cover-lead .citrus-cover-copy { padding: 13px 15px 16px; }
+  .citrus-secondary { grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .citrus-secondary .citrus-cover { min-height: 130px; }
+  .citrus-cover-copy { padding: 8px 9px 10px; }
+  .citrus-latest { grid-column: auto; }
+  .citrus-latest ol { grid-template-columns: minmax(0, 1fr); }
+  .citrus-latest li + li { border-top: 1px solid var(--line); }
+  .citrus-latest li a { padding-block: 7px; }
+  .citrus-latest li strong { font-size: 14px; }
+  .citrus-discover-grid { padding-block: 13px; }
+  .citrus-body-flow { gap: 17px; }
+  .citrus-ad { flex-wrap: wrap; }
+  .citrus-dock .player { min-height: 63px; }
+  .citrus-dock .play-main { width: 39px; height: 39px; }
+  [data-theme="citrus"] .station-inner { min-height: 64px; }
+}
+@media (max-width: 360px) {
+  .citrus-cover-lead { min-height: 238px; }
+  .citrus-secondary .citrus-cover { min-height: 117px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .citrus-cover img { transition: none; }
+}
+@media (min-width: 581px) and (max-width: 745px) {
+  [data-theme="citrus"] .station-header { position: relative; }
+  [data-theme="citrus"] .mobile-menu { display: grid; }
+  [data-theme="citrus"] .site-nav {
+    display: none; position: absolute; top: 100%; inset-inline: 0; justify-content: center;
+    flex-wrap: wrap; padding: 12px; background: var(--mast); border-bottom: 1px solid var(--line);
+  }
+  [data-theme="citrus"] .site-nav.open { display: flex; }
+}

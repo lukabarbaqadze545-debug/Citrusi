@@ -95,10 +95,10 @@ function publicHeader(id: BrandId) {
   return `${topbar(id)}<header class="station-header"><div class="shell station-inner">
     <a class="station-brand" href="#${id}">${logo(id)} <span><b>${brand.name}</b><small>${brand.format}</small></span></a>
     <nav class="site-nav" id="station-navigation" aria-label="სადგურის მენიუ">
-      <a href="#${id}/news">${id === 'hereti' ? 'სიახლეები' : brand.section}</a><a href="#${id}/shows">გადაცემები</a><a href="#${id}/schedule">განრიგი</a>
+      ${id === 'citrus' ? '<a href="#citrus/latest">უახლესი</a><a href="#citrus/popular">პოპულარული</a><a href="#citrus/engagement">ქვიზი</a><a href="#citrus/shows">გადაცემები</a><a href="#citrus/news">ძიება</a>' : `<a href="#${id}/news">${id === 'hereti' ? 'სიახლეები' : brand.section}</a><a href="#${id}/shows">გადაცემები</a><a href="#${id}/schedule">განრიგი</a>`}
     </nav>
     <div class="station-actions"><a class="button button-outline station-ad" href="#${id}/advertise">${icon('ad', 17)} <span>განათავსე რეკლამა</span></a><button type="button" class="bare mobile-menu" data-menu aria-expanded="false" aria-controls="station-navigation" aria-label="მენიუ">${icon('menu')}</button></div>
-  </div></header>`
+  </div></header>${id === 'citrus' ? citrusTopics() : ''}`
 }
 function publicPage(id: BrandId) {
   const brand = brands[id]
@@ -121,14 +121,18 @@ function publicPage(id: BrandId) {
       ${discovery(id)}
     </section>
     <section class="shell engagement-section" id="engagement">${engagementSection(id)}</section>
-    <section class="schedule-area"><div class="shell broadcasting-grid">
+    ${broadcasting(id)}
+    <section class="shell commercial-wrap"><div class="commercial"><div><h2>განათავსე რეკლამა</h2><p>აირჩიე აუდიტორია, არხები და ბიუჯეტი. მიიღე სატესტო შეთავაზება და გააგზავნე მოთხოვნა.</p></div><a class="button primary" href="#${id}/advertise">სარეკლამო შეთავაზება ${icon('arrows', 17)}</a></div></section>
+  </main>${bottom(id)}`
+}
+function broadcasting(id: BrandId) {
+  const brand = brands[id]
+  return `    <section class="schedule-area"><div class="shell broadcasting-grid">
       <div id="shows" class="broadcast-shows"><div class="section-title"><h2>გადაცემები</h2></div>
         <div class="show-list">${brand.shows.map((show, i) => `<button type="button" class="show-item" data-show="${i}"><span class="show-icon">${icon('radio', 20)}</span><span><b>${show.title}</b><small>${show.description}</small></span>${icon('diagonal', 17)}</button>`).join('')}</div>
       </div>
       <div id="schedule" class="broadcast-schedule"><div class="section-title"><h2>განრიგი</h2><span class="section-note">თბილისის დრო · დემო</span></div><div id="schedule-content">${schedule(brand)}</div></div>
-    </div></section>
-    <section class="shell commercial-wrap"><div class="commercial"><div><h2>განათავსე რეკლამა</h2><p>აირჩიე აუდიტორია, არხები და ბიუჯეტი. მიიღე სატესტო შეთავაზება და გააგზავნე მოთხოვნა.</p></div><a class="button primary" href="#${id}/advertise">სარეკლამო შეთავაზება ${icon('arrows', 17)}</a></div></section>
-  </main>${bottom(id)}`
+    </div></section>`
 }
 function updatePlayer() {
   const playing = audioBrand === selectedBrand && (!audio.paused || audioStarting)
@@ -465,8 +469,8 @@ function render(force = false) {
   }
 
   const brand = brandIds.includes(first as BrandId) ? first as BrandId : deployment.brand
-  const view = second === 'article' || second === 'advertise' ? second : 'home'
-  const screen = ['public', brand, view, view === 'article' ? third : ''].join('/')
+  const view = second === 'article' || second === 'advertise' || (brand === 'citrus' && second === 'topic') ? second : 'home'
+  const screen = ['public', brand, view, view === 'article' || view === 'topic' ? third : ''].join('/')
   const changed = currentScreen !== screen
   if (changed || force) {
     if (brand !== selectedBrand) {
@@ -477,19 +481,22 @@ function render(force = false) {
     }
     selectedBrand = brand
     document.body.dataset.theme = brand
-    document.title = brands[brand].name + ' · სადემონსტრაციო ეთერი'
+    document.title = brands[brand].name + (brand === 'citrus' ? ' · მედია და რადიო' : ' · სადემონსტრაციო ეთერი')
     if (view === 'article' && changed && articlesFor(brand).some(item => item.id === third)) {
       recordActivity(brand, entry => { entry.views[third] = (entry.views[third] ?? 0) + 1 })
     }
-    root.innerHTML = view === 'article' ? articlePage(brand, third) : view === 'advertise' ? offerPage(brand) : publicPage(brand)
-    if (view === 'article') {
+    root.innerHTML = view === 'article' ? articlePage(brand, third)
+      : view === 'advertise' ? offerPage(brand)
+      : view === 'topic' ? citrusTopicPage(third)
+      : brand === 'citrus' ? citrusHome() : publicPage(brand)
+    if (view !== 'home') {
       const title = root.querySelector('h1')?.textContent
       if (title) document.title = title + ' · ' + brands[brand].name
     }
     updatePlayer()
     currentScreen = screen
   }
-  const section = ['news', 'shows', 'schedule'].includes(second) ? root.querySelector<HTMLElement>('#' + second) : null
+  const section = ['news', 'shows', 'schedule', 'latest', 'popular', 'engagement'].includes(second) ? root.querySelector<HTMLElement>('#' + second) : null
   if (section) {
     requestAnimationFrame(() => {
       section.tabIndex = -1
@@ -654,7 +661,7 @@ document.addEventListener('submit', event => {
     const key = form.id === 'quiz-form' ? 'quiz' : 'vote'
     recordActivity(selectedBrand, entry => { entry[key] ??= value })
     const section = root.querySelector<HTMLElement>('#engagement')!
-    section.innerHTML = engagementSection(selectedBrand)
+    section.innerHTML = selectedBrand === 'citrus' ? citrusParticipation() : engagementSection(selectedBrand)
     const result = section.querySelector<HTMLElement>('#' + form.id + ' [role="status"]')
     if (result) { result.tabIndex = -1; result.focus() }
   }

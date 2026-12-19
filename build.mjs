@@ -24,15 +24,15 @@ const fonts = [
 ).join('\n')
 for (const key of ['sans-regular', 'sans-bold', 'serif-bold']) delete assets[key]
 
-const [model, transfer, editorial, engagement, features, administration, app, styles, template, fontLicense] = await Promise.all([
-  read('src/model.ts'), read('src/transfer.ts'), read('src/editorial.ts'), read('src/engagement.ts'), read('src/public-features.ts'), read('src/administration.ts'), read('src/app.ts'), read('src/styles.css'), read('src/index.html'), read('assets/NOTO-LICENSE.txt')
+const [model, transfer, editorial, engagement, features, portal, administration, app, styles, portalStyles, template, fontLicense] = await Promise.all([
+  read('src/model.ts'), read('src/transfer.ts'), read('src/editorial.ts'), read('src/engagement.ts'), read('src/public-features.ts'), read('src/citrus-portal.ts'), read('src/administration.ts'), read('src/app.ts'), read('src/styles.css'), read('src/citrus-portal.css'), read('src/index.html'), read('assets/NOTO-LICENSE.txt')
 ])
-const js = ts.transpileModule([model, transfer, editorial, engagement, features, administration, app].join('\n'), { compilerOptions: { target: ts.ScriptTarget.ES2022, removeComments: true } }).outputText
+const js = ts.transpileModule([model, transfer, editorial, engagement, features, portal, administration, app].join('\n'), { compilerOptions: { target: ts.ScriptTarget.ES2022, removeComments: true } }).outputText
 const html = template
   .replace(/<title>[^<]*<\/title>/, () => `<title>${site.title}</title>`)
   .replace('data-theme="hereti"', () => `data-theme="${site.manager ? 'admin' : site.brand}"`)
   .replace('<!-- FONT LICENSE -->', () => '<!--\n' + fontLicense + '-->')
-  .replace('/* STYLES */', () => fonts + '\n' + styles)
+  .replace('/* STYLES */', () => fonts + '\n' + styles + '\n' + portalStyles)
   .replace('/* APP */', () => `'use strict';\nconst assets = ${JSON.stringify(assets)};\nconst deployment = ${JSON.stringify(site)};\n${js}`.replace(/<\/script/gi, '<\\/script'))
 await mkdir(path('public/'), { recursive: true })
 const output = path('public/index.html')

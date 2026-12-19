@@ -43,19 +43,19 @@ function refreshDiscovery(showAll = false) {
 function articlePage(brand: BrandId, id: string) {
   const article = articlesFor(brand).find(card => card.id === id)
   return `${publicHeader(brand)}<main id="main">
-    <div class="shell subpage-player">${player(brand)}</div><div class="shell editorial-page">
+    ${brand === 'citrus' ? '' : `<div class="shell subpage-player">${player(brand)}</div>`}<div class="shell editorial-page">
     <a class="text-link" href="#${brand}/news">${icon('back', 16)} კონტენტზე დაბრუნება</a>
     ${article ? `<article class="article-detail">
-      <div class="article-meta"><span class="eyebrow">${categories[article.category]}</span><span class="section-note">სადემონსტრაციო მასალა</span></div>
+      <div class="article-meta">${brand === 'citrus' && citrusCategories.includes(article.category) ? `<a class="eyebrow" href="${citrusTopic(article.category)}">${categories[article.category]}</a>` : `<span class="eyebrow">${categories[article.category]}</span>`}<span class="section-note">სადემონსტრაციო მასალა</span></div>
       <h1>${escapeHtml(article.title)}</h1>
       <img class="article-photo" src="${image(article.image)}" alt="">
       ${article.body.split(/\n+/).filter(Boolean).map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}
-    </article>` : '<p class="empty">მასალა ვერ მოიძებნა.</p>'}</div></main>${bottom(brand)}`
+    </article>${brand === 'citrus' ? `${citrusRelated(article)}${citrusAd(true)}` : ''}` : '<p class="empty">მასალა ვერ მოიძებნა.</p>'}</div></main>${bottom(brand)}${brand === 'citrus' ? citrusDock() : ''}`
 }
 function offerPage(brand: BrandId) {
   const [listeners, coverage, digitalShare] = audienceDemo[brand]
   return `${publicHeader(brand)}<main id="main">
-    <div class="shell subpage-player">${player(brand)}</div>
+    ${brand === 'citrus' ? '' : `<div class="shell subpage-player">${player(brand)}</div>`}
     <section class="shell offer-page">
       <div class="offer-intro"><div>${demoTag()}<h1>სარეკლამო შეთავაზება</h1>
       <p>დაგეგმე კამპანია ერთი სადგურიდან და შეარჩიე შესაბამისი FM ან ციფრული განთავსება ჰერეთის ქსელში. ბიუჯეტსა და სატესტო ღირებულებას მოთხოვნის გაგზავნამდე ნახავ.</p></div>
@@ -68,7 +68,7 @@ function offerPage(brand: BrandId) {
       <section aria-labelledby="measure-title"><div class="section-title"><h2 id="measure-title">როგორ გაიზომება კამპანია</h2><span class="section-note">სატესტო მაგალითი</span></div>
       <div class="offer-metrics"><div><strong>12 000</strong><span>ჩვენება</span></div><div><strong>240</strong><span>დაწკაპება</span></div><div><strong>2%</strong><span>დაწკაპების მაჩვენებელი</span></div></div>
       <p class="dash-note">FM კამპანიის ანგარიში მოიცავს დაგეგმილ და ეთერში გასულ რგოლებს. ციფრულ ანგარიშში აისახება ჩვენებები, დაწკაპებები და მათი თანაფარდობა.</p></section>
-    </section></main>${bottom(brand)}`
+    </section></main>${bottom(brand)}${brand === 'citrus' ? citrusDock() : ''}`
 }
 function formatPreview(brand: BrandId, format: string) {
   const label = adFormats.find(([key]) => key === format)?.[1] ?? adFormats[0][1]
@@ -77,13 +77,16 @@ function formatPreview(brand: BrandId, format: string) {
     ${format === 'audio' ? waveform() : `<img src="${image(brand)}" alt="">`}</div>`
 }
 
-function engagementSection(brand: BrandId) {
+function popularSection(brand: BrandId, limit = 3) {
+  const activity = activityFor(brand)
+  const popular = [...articlesFor(brand)].sort((a,b) => (activity.views[b.id] ?? 0) - (activity.views[a.id] ?? 0)).slice(0, limit)
+  return `<div class="section-title"><h2>პოპულარული მასალები</h2><span class="section-note">${Object.values(activity.views).some(Boolean) ? 'ამ ბრაუზერში გახსნების მიხედვით' : 'სარედაქციო შერჩევა · დემო'}</span></div>
+    <ol class="popular-list">${popular.map(article => `<li><a class="text-link" href="${articleHref(article)}">${escapeHtml(article.title)} ${icon('diagonal', 14)}</a>${activity.views[article.id] ? `<small>${activity.views[article.id]} გახსნა</small>` : ''}</li>`).join('')}</ol>`
+}
+function engagementForms(brand: BrandId) {
   const data = activities[brand]
   const activity = activityFor(brand)
-  const popular = [...articlesFor(brand)].sort((a,b) => (activity.views[b.id] ?? 0) - (activity.views[a.id] ?? 0)).slice(0,3)
-  return `<div class="section-title"><h2>პოპულარული მასალები</h2><span class="section-note">${Object.values(activity.views).some(Boolean) ? 'ამ ბრაუზერში გახსნების მიხედვით' : 'სარედაქციო შერჩევა · დემო'}</span></div>
-    <ol class="popular-list">${popular.map(article => `<li><a class="text-link" href="${articleHref(article)}">${escapeHtml(article.title)} ${icon('diagonal', 14)}</a>${activity.views[article.id] ? `<small>${activity.views[article.id]} გახსნა</small>` : ''}</li>`).join('')}</ol>
-    <div class="engagement-grid">
+  return `<div class="engagement-grid">
       <form class="interaction-card" id="quiz-form"><h3>ქვიზი</h3><fieldset><legend>${data.question}</legend>
         ${data.answers.map((answer,i) => `<label><input type="radio" name="choice" value="${i}" required ${activity.quiz === i ? 'checked' : ''} ${activity.quiz !== undefined ? 'disabled' : ''}> ${answer}</label>`).join('')}</fieldset>
         ${activity.quiz === undefined ? '<button class="button button-outline" type="submit">პასუხის შემოწმება</button>' : `<p role="status"><strong>${activity.quiz === data.correct ? 'სწორია.' : 'სხვა პასუხია სწორი.'}</strong> ${data.reason}</p>`}</form>
@@ -91,4 +94,8 @@ function engagementSection(brand: BrandId) {
         ${data.choices.map((answer,i) => `<label><input type="radio" name="choice" value="${i}" required ${activity.vote === i ? 'checked' : ''} ${activity.vote !== undefined ? 'disabled' : ''}> ${answer}</label>`).join('')}</fieldset>
         ${activity.vote === undefined ? '<button class="button button-outline" type="submit">ხმის მიცემა</button>' : `<p role="status"><strong>ხმა ჩათვლილია.</strong> ამ ბრაუზერის არჩევანი — ${data.choices[activity.vote]}.</p>`}</form>
     </div>`
+}
+
+function engagementSection(brand: BrandId) {
+  return popularSection(brand) + engagementForms(brand)
 }

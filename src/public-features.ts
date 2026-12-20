@@ -1,7 +1,7 @@
 const audienceDemo: Record<BrandId, [string, string, string]> = {
   hereti: ['18 400', 'კახეთი · საგარეჯო და ლაგოდეხი', '48%'],
   tbilisi: ['32 600', 'თბილისი · ქალაქის აუდიტორია', '54%'],
-  citrus: ['15 200', 'საქართველო · ციფრული აუდიტორია', '72%'],
+  citrus: ['15 200', citrusRegion, '72%'],
   relax: ['9 800', 'საქართველო · ციფრული აუდიტორია', '64%']
 }
 const adFormats = [
@@ -58,16 +58,18 @@ function offerPage(brand: BrandId) {
     ${brand === 'citrus' ? '' : `<div class="shell subpage-player">${player(brand)}</div>`}
     <section class="shell offer-page">
       <div class="offer-intro"><div>${demoTag()}<h1>სარეკლამო შეთავაზება</h1>
-      <p>დაგეგმე კამპანია ერთი სადგურიდან და შეარჩიე შესაბამისი FM ან ციფრული განთავსება ჰერეთის ქსელში. ბიუჯეტსა და სატესტო ღირებულებას მოთხოვნის გაგზავნამდე ნახავ.</p></div>
+      <p>${brand === 'citrus' ? `დაგეგმე კამპანია ციტრუსი FM 97.3-ის ეთერში, ვებრადიოში ან ვებსაიტზე. აირჩიე ბათუმი, აჭარა ან შავი ზღვისპირეთი და გამოთვალე ილუსტრაციული ფასი.` : 'დაგეგმე კამპანია ერთი სადგურიდან და შეარჩიე შესაბამისი FM ან ციფრული განთავსება ჰერეთის ქსელში. ბიუჯეტსა და სატესტო ღირებულებას მოთხოვნის გაგზავნამდე ნახავ.'}</p></div>
       <button class="button primary" type="button" data-ad>კამპანიის აწყობა ${icon('arrows', 17)}</button></div>
       <section aria-labelledby="audience-title"><div class="section-title"><h2 id="audience-title">აუდიტორია და დაფარვა</h2><span class="section-note">ილუსტრაციული მონაცემები</span></div>
-      <div class="offer-metrics"><div><strong>${listeners}</strong><span>კვირის მოდელირებული მსმენელი</span></div><div><strong>${digitalShare}</strong><span>ციფრული მოსმენის მაგალითი</span></div><div><strong>${coverage}</strong><span>დაფარვის სცენარი</span></div></div></section>
+      ${brand === 'citrus' ? `<div class="citrus-coverage offer-coverage"><strong>FM 97.3 · ${coverage}</strong><p>${citrusCities}</p></div>` : ''}
+      <div class="offer-metrics"><div><strong>${listeners}</strong><span>კვირის მოდელირებული მსმენელი</span></div><div><strong>${digitalShare}</strong><span>ციფრული მოსმენის მაგალითი</span></div>${brand === 'citrus' ? '' : `<div><strong>${coverage}</strong><span>დაფარვის სცენარი</span></div>`}</div></section>
       <section aria-labelledby="formats-title"><div class="section-title"><h2 id="formats-title">ფორმატები და წინასწარი დათვალიერება</h2></div>
       <div class="format-grid">${adFormats.map(([key, label, info], i) => `<button class="format-option" type="button" data-format="${key}" aria-pressed="${i === 0}"><b>${label}</b><span>${info}</span></button>`).join('')}</div>
       <div id="format-preview">${formatPreview(brand, 'banner')}</div></section>
       <section aria-labelledby="measure-title"><div class="section-title"><h2 id="measure-title">როგორ გაიზომება კამპანია</h2><span class="section-note">სატესტო მაგალითი</span></div>
       <div class="offer-metrics"><div><strong>12 000</strong><span>ჩვენება</span></div><div><strong>240</strong><span>დაწკაპება</span></div><div><strong>2%</strong><span>დაწკაპების მაჩვენებელი</span></div></div>
       <p class="dash-note">FM კამპანიის ანგარიში მოიცავს დაგეგმილ და ეთერში გასულ რგოლებს. ციფრულ ანგარიშში აისახება ჩვენებები, დაწკაპებები და მათი თანაფარდობა.</p></section>
+      ${brand === 'citrus' ? `<p><a class="text-link" href="${deployment.managerUrl}">Hereti Ads Manager ${icon('diagonal', 15)}</a></p>` : ''}
     </section></main>${bottom(brand)}${brand === 'citrus' ? citrusDock() : ''}`
 }
 function formatPreview(brand: BrandId, format: string) {

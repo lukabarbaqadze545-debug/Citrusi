@@ -1,6 +1,12 @@
 [data-theme="citrus"] {
   --portal-orange: #f58c36;
   --portal-dark: #301910;
+  --paper: #faf7f1;
+  --surface: #fffdf9;
+  --mast: var(--surface);
+  --soft: #f5ede3;
+  --line: #e7d9cc;
+  --card-radius: 10px;
 }
 [data-theme="citrus"] .site-nav { gap: clamp(10px, 2vw, 27px); }
 [data-theme="citrus"] .station-header { border-bottom: 0; }
@@ -15,10 +21,13 @@
 .citrus-topics a:focus-visible { outline-offset: -3px; }
 
 .citrus-front { padding-top: 21px; }
+.citrus-coverage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 9px 13px; margin-bottom: 17px; border-inline-start: 3px solid var(--portal-orange); background: var(--soft); }
+.citrus-coverage strong { color: var(--accent-ink); font-size: 14px; }
+.citrus-coverage p { color: var(--muted); font-size: 13px; }
 .citrus-front-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 11px; }
-.citrus-front-head h1 { font-size: clamp(28px, 4.2vw, 52px); line-height: 1.15; letter-spacing: -.055em; }
+.citrus-front-head h1 { font: 700 clamp(28px, 4.2vw, 47px)/1.25 var(--serif); }
 .citrus-demo { color: var(--accent-ink); font-weight: 700; font-size: 11px; background: var(--accent-soft); padding: 3px 7px; border-radius: 4px; }
-.citrus-front-grid { display: grid; grid-template-columns: minmax(0, 1.63fr) minmax(0, .85fr) minmax(0, .79fr); gap: 12px; align-items: stretch; }
+.citrus-front-grid { display: grid; grid-template-columns: minmax(0, 1.63fr) minmax(0, .85fr) minmax(0, .86fr); gap: 14px; align-items: stretch; }
 .citrus-cover { background: var(--portal-dark); color: #fff9ef; position: relative; isolation: isolate; display: flex; align-items: end; overflow: hidden; border-radius: 13px; min-width: 0; }
 .citrus-cover img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; transition: transform .25s ease; }
 .citrus-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#170d08f2 2%,#2011089c 39%,transparent 76%); z-index: -1; }
@@ -28,8 +37,8 @@
 .citrus-cover-lead img { object-position: 47% 52%; }
 .citrus-cover-copy { position: relative; padding: 13px 14px 15px; display: grid; gap: 5px; }
 .citrus-cover-lead .citrus-cover-copy { padding: 20px 24px 23px; gap: 7px; }
-.citrus-cover-copy strong { font-size: clamp(15px, 1.58vw, 22px); line-height: 1.26; letter-spacing: -.025em; }
-.citrus-cover-lead .citrus-cover-copy strong { font-size: clamp(25px, 3.45vw, 48px); line-height: 1.13; letter-spacing: -.05em; }
+.citrus-cover-copy strong { font-size: clamp(15px, 1.58vw, 22px); line-height: 1.32; }
+.citrus-cover-lead .citrus-cover-copy strong { font: 700 clamp(25px, 3.45vw, 42px)/1.22 var(--serif); }
 .citrus-cover-tag { color: #38190b; background: #ffb06a; border-radius: 4px; padding: 2px 6px; width: fit-content; font-weight: 700; font-size: 10px; }
 .citrus-secondary { display: grid; grid-template-rows: 1fr 1fr; gap: 11px; }
 .citrus-secondary:empty { display: none; }
@@ -47,7 +56,8 @@
 .citrus-item-meta time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .citrus-latest > .text-link { margin: 8px 14px 10px; font-size: 12px; }
 
-.citrus-discover-grid { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 15px; padding-block: 22px 18px; }
+.citrus-commercial { margin-top: 22px; }
+.citrus-discover-grid { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 20px; padding-block: 24px 28px; }
 .citrus-participate, .citrus-popular { min-width: 0; padding: 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); }
 .citrus-participate { background: var(--soft); }
 .citrus-discover-grid .section-title { align-items: baseline; flex-wrap: wrap; padding-bottom: 7px; margin-bottom: 10px; gap: 3px 7px; }
@@ -64,15 +74,17 @@
 .citrus-popular .popular-list .text-link { display: inline; color: var(--ink); }
 .citrus-popular .popular-list .text-link svg { vertical-align: text-bottom; color: var(--accent-ink); }
 
-.citrus-body-flow { display: grid; gap: 24px; padding-bottom: 28px; }
+.citrus-body-flow { display: grid; gap: 34px; padding-bottom: 34px; }
 .citrus-shelf .section-title h2, .citrus-related .section-title h2, .citrus-archive .section-title h2 { font-size: clamp(20px, 2.5vw, 32px); }
 .citrus-shelf .section-title { flex-wrap: wrap; }
 .citrus-portal .story, .citrus-related .story, .citrus-topic-page .story { border-radius: 12px; }
 .citrus-portal .story-image, .citrus-related .story-image, .citrus-topic-page .story-image { aspect-ratio: 1.92; }
 .citrus-portal .story-body, .citrus-related .story-body, .citrus-topic-page .story-body { min-height: 80px; }
-.citrus-portal .story-title, .citrus-related .story-title, .citrus-topic-page .story-title { font-size: clamp(16px, 1.92vw, 24px); letter-spacing: -.025em; }
+.citrus-portal .story-title, .citrus-related .story-title, .citrus-topic-page .story-title { font-size: clamp(16px, 1.85vw, 22px); line-height: 1.4; letter-spacing: 0; }
+.citrus-portal .story-body, .citrus-related .story-body, .citrus-topic-page .story-body { grid-template-columns: minmax(0, 1fr) 24px; }
 .citrus-archive .discovery { margin-bottom: 12px; }
-.citrus-ad { display: flex; justify-content: space-between; align-items: center; gap: 10px 15px; padding: 13px 16px; background: #ffe7d3; border: 1px solid #e4ad88; border-left: 4px solid var(--portal-orange); border-radius: 10px; }
+.citrus-archive .content-search { flex-basis: 260px; min-width: 0; }
+.citrus-ad { display: flex; justify-content: space-between; align-items: center; gap: 10px 15px; padding: 16px 19px; background: var(--accent-soft); border: 1px solid var(--line); border-left: 4px solid var(--portal-orange); border-radius: 10px; }
 .citrus-ad-label { display: inline-block; color: #4d2717; background: #ffd2ad; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
 .citrus-ad h2 { font-size: clamp(16px, 2.1vw, 24px); margin: 4px 0 2px; line-height: 1.28; }
 .citrus-ad p { color: var(--muted); font-size: 13px; }
@@ -82,13 +94,19 @@
 .citrus-topic-page { padding-block: 20px 40px; }
 .citrus-topic-page .citrus-front-head { margin-top: 10px; }
 [data-theme="citrus"] .editorial-page, [data-theme="citrus"] .offer-page { padding-top: 22px; }
+[data-theme="citrus"] .article-detail { max-width: 750px; }
+[data-theme="citrus"] .article-detail h1 { font-family: var(--serif); line-height: 1.25; }
+[data-theme="citrus"] .offer-coverage + .offer-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .citrus-dock { position: fixed; z-index: 4; bottom: 0; inset-inline: 0; padding-bottom: env(safe-area-inset-bottom); background: #301910; color: #fff5e6; border-top: 1px solid #7c4728; box-shadow: 0 -6px 18px #45200c22; }
-.citrus-dock .player { background: transparent; min-height: 66px; padding: 7px 0; border: 0; box-shadow: none; }
+.citrus-dock .player { grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1fr) auto auto; background: transparent; min-height: 66px; padding: 7px 0; border: 0; box-shadow: none; }
 .citrus-dock .play-main { width: 46px; height: 46px; background: var(--portal-orange); color: #2d1408; }
 .citrus-dock .play-main:hover { background: #ffaf67; }
 .citrus-dock .track-status { color: #ffd4ae; }
 .citrus-dock .volume { color: #ffcf9e; }
+.citrus-live { display: flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 9px; border-inline-start: 1px solid #7c4728; color: #ffe4ca; font-size: 12px; font-weight: 700; line-height: 1.35; }
+.citrus-live:hover { color: #fff; text-decoration: underline; }
+.citrus-live svg { flex-shrink: 0; }
 [data-theme="citrus"] #app:has(.citrus-dock) { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
 body[data-theme="citrus"] #app :focus-visible { scroll-margin-bottom: 76px; }
 [data-theme="citrus"] .notice { bottom: calc(76px + env(safe-area-inset-bottom)); }
@@ -180,8 +198,32 @@ body[data-theme="citrus"] #app :focus-visible { scroll-margin-bottom: 76px; }
 .citrus-quiz-review ol { margin-block: 6px; padding-inline-start: 23px; }
 .citrus-quiz-review li + li { margin-top: 6px; }
 .citrus-quiz-review p { font-size: 13px; color: var(--muted); }
+.citrus-quiz-copy .button { min-height: 44px; }
+
+@media (max-width: 745px) {
+  .citrus-dock .player { grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 8px; }
+  .citrus-dock .waveform { display: none; }
+}
 
 @media (max-width: 580px) {
+  [data-theme="citrus"] .network-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-theme="citrus"] .network-home, [data-theme="citrus"] .network-admin { white-space: normal; }
+  [data-theme="citrus"] .network-home svg, [data-theme="citrus"] .network-admin svg { flex-shrink: 0; }
+  [data-theme="citrus"] .network-links { flex-wrap: wrap; }
   .citrus-quiz-gallery { grid-template-columns: minmax(0, 1fr); }
   .citrus-quiz-flow { padding-inline: 14px; }
+  .citrus-dock .player { grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 5px; }
+  .citrus-dock .play-main { width: 44px; height: 44px; }
+  .citrus-dock .volume .bare { width: 32px; min-height: 44px; }
+  .citrus-dock .volume input { width: 40px; margin-inline: 1px; }
+  .citrus-live { max-width: 88px; padding-inline: 6px 0; font-size: 11px; }
+  .citrus-live svg { width: 12px; }
+  .citrus-archive .content-search { flex-basis: 100%; }
+  [data-theme="citrus"] .station-ad, [data-theme="citrus"] .mobile-menu { min-height: 44px; }
+  [data-theme="citrus"] .mobile-menu { width: 40px; }
+  [data-theme="citrus"] .ad-form .fields-grid label:has(select) { grid-column: 1 / -1; }
+  [data-theme="citrus"] .ad-form :is(select, input[type="number"]) { min-width: 0; font-size: 16px; }
+  [data-theme="citrus"] .quote-title { flex-wrap: wrap; }
+  [data-theme="citrus"] .offer-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); }
+  [data-theme="citrus"] .ad-preview .waveform i:nth-child(n+13) { display: none; }
 }

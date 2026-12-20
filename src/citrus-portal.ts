@@ -17,11 +17,11 @@ function citrusTopics() {
   </div></nav>`
 }
 function citrusDock() {
-  return `<aside class="citrus-dock" aria-label="ციტრუსის ვებრადიო"><div class="shell">${player('citrus')}</div></aside>`
+  return `<aside class="citrus-dock" aria-label="ციტრუსი FM 97.3 ონლაინ"><div class="shell">${player('citrus')}</div></aside>`
 }
 function citrusAd(compact = false) {
   return `<aside class="citrus-ad${compact ? ' citrus-ad-compact' : ''}" aria-label="სადემონსტრაციო რეკლამა">
-    <div><span class="citrus-ad-label">რეკლამა · დემო</span><h2>${compact ? 'შენი ბრენდი ციტრუსზე' : 'შენი ბრენდი ციტრუსის ეთერსა და პორტალზე'}</h2>${compact ? '' : '<p>აირჩიე ვებბანერი, აუდიორგოლი ან გადაცემის სპონსორობა.</p>'}</div>
+    <div><span class="citrus-ad-label">რეკლამა · დემო</span><h2>${compact ? 'შენი ბრენდი ციტრუსზე' : 'რეკლამა შავი ზღვისპირეთში'}</h2>${compact ? '' : '<p>FM აუდიორგოლი, ვებბანერი ან გადაცემის სპონსორობა. დაგეგმე კამპანია ბათუმისა და სანაპიროს აუდიტორიისთვის.</p>'}</div>
     <a class="button button-outline" href="#citrus/advertise">ფორმატების ნახვა ${icon('diagonal', 15)}</a>
   </aside>`
 }
@@ -55,6 +55,7 @@ function citrusHome() {
   const lead = featured[0] ?? articles[0]
   return `${publicHeader('citrus')}<main id="main" class="citrus-portal">
     <section class="shell citrus-front" aria-labelledby="citrus-front-title">
+      <div class="citrus-coverage"><strong>${citrusRegion}</strong><p>${citrusCities}</p></div>
       <div class="citrus-front-head"><h1 id="citrus-front-title">მთავარი ამბები</h1><span class="citrus-demo">სადემონსტრაციო კონტენტი</span></div>
       <div class="citrus-front-grid">
         ${lead ? citrusCover(lead, true) : '<p class="empty">გამოქვეყნებული მასალები ჯერ არ არის.</p>'}
@@ -62,12 +63,12 @@ function citrusHome() {
         ${citrusLatest(cards)}
       </div>
     </section>
+    <div class="shell citrus-commercial">${citrusAd()}</div>
     <div class="shell citrus-discover-grid">
       <section id="engagement" class="citrus-participate" aria-label="ქვიზები და გამოკითხვა">${citrusParticipation()}</section>
       <section id="popular" class="citrus-popular" aria-label="პოპულარული მასალები">${popularSection('citrus', 4)}</section>
     </div>
     <div class="shell citrus-body-flow">
-      ${citrusAd()}
       ${citrusFeatures.map(([title, ids, category]) => citrusShelf(title, ids.flatMap(id => cards.get(id) ?? []), category)).join('')}
       <section id="news" class="citrus-archive"><div class="section-title"><h2>მასალების ძიება</h2><span class="section-note">ციტრუსის სადემონსტრაციო არქივი</span></div>${discovery('citrus')}</section>
     </div>

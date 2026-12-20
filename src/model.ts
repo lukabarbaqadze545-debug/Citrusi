@@ -35,7 +35,7 @@ const brands: Record<BrandId, Brand> = {
     weekend: [{ time: '11:00', title: 'ქალაქის მარშრუტი', description: 'სად გავატაროთ შაბათ-კვირა.' }, { time: '20:00', title: 'გვიანი სეტები', description: 'ღამის მუსიკალური სელექცია.' }]
   },
   citrus: {
-    name: 'ციტრუსი', short: 'ციტრუსი', format: 'ციფრული ეთერი', kicker: 'ციტრუსის მუსიკალური ეთერი',
+    name: 'ციტრუსი FM 97.3', short: 'ციტრუსი', format: 'FM · ონლაინ', kicker: 'აჭარა და შავი ზღვისპირეთი',
     headline: ['დღეს ციტრუსის', 'გემო აქვს.'],
     intro: 'პოპი, ახალი მუსიკა და გადაცემები, რომლებიც დღეს ენერგიას შემატებს.',
     section: 'ციტრუსის სელექცია', sound: 'ციტრუსის მიქსი',
@@ -62,8 +62,20 @@ const brands: Record<BrandId, Brand> = {
   }
 }
 
-const regions = ['თბილისი', 'კახეთი', 'მთელი საქართველო'] as const
+const citrusRegion = 'აჭარა და შავი ზღვისპირეთი'
+const citrusCities = 'ბათუმი, სარფი, მახინჯაური, შეკვეთილი, ქობულეთი, ურეკი.'
+const citrusOnline = 'https://www.citrusfm.live/'
+const regions = ['თბილისი', 'კახეთი', 'მთელი საქართველო', 'აჭარა', 'ბათუმი', 'შავი ზღვისპირეთი'] as const
 type Region = typeof regions[number]
+const coastalRegions: readonly Region[] = ['აჭარა', 'ბათუმი', 'შავი ზღვისპირეთი']
+const regionalFM: Record<Region, BrandId[]> = {
+  თბილისი: ['tbilisi'],
+  კახეთი: ['hereti'],
+  'მთელი საქართველო': ['hereti', 'tbilisi', 'citrus'],
+  აჭარა: ['citrus'],
+  ბათუმი: ['citrus'],
+  'შავი ზღვისპირეთი': ['citrus']
+}
 const goals = ['ბრენდის ცნობადობა', 'ღონისძიების პოპულარიზაცია', 'გაყიდვების სტიმულირება'] as const
 type Goal = typeof goals[number]
 const channels = ['fm', 'digital'] as const
@@ -106,14 +118,17 @@ const baseTariffs: Record<PackageKey, Tariff> = {
   fm: { name: 'რეგიონის ეთერი', daily: 65, description: 'სარეკლამო აუდიო რგოლის განთავსება FM ეთერში.' },
   mix: { name: 'მრავალარხიანი კამპანია', daily: 85, description: 'FM ეთერი, ვებაუდიო და ბანერი სადგურის ვებსაიტზე.' }
 }
-const defaultBrief = (brand: BrandId): Brief => ({ brand, goal: goals[0], region: brand === 'hereti' ? regions[1] : regions[0], days: 7, budget: 900, channels: ['hereti', 'tbilisi'].includes(brand) ? ['fm', 'digital'] : ['digital'] })
+const defaultBrief = (brand: BrandId): Brief => ({
+  brand, goal: goals[0], region: brand === 'citrus' ? 'შავი ზღვისპირეთი' : brand === 'hereti' ? 'კახეთი' : 'თბილისი',
+  days: 7, budget: 900, channels: brand === 'relax' ? ['digital'] : ['fm', 'digital']
+})
 function quoteFor(brief: Brief, tariffs: Demo['tariffs']): Quote {
   const key = brief.channels.length === 2 ? 'mix' : brief.channels[0]
   const tariff = tariffs[key]
-  const regionFactor = brief.region === regions[2] ? 1.35 : brief.region === regions[1] ? .9 : 1
+  const regionFactor = brief.region === 'მთელი საქართველო' ? 1.35 : brief.region === 'კახეთი' ? .9 : 1
   const goalFactor = brief.goal === goals[1] ? 1.1 : brief.goal === goals[2] ? 1.15 : 1
   const cost = Math.round(tariff.daily * brief.days * regionFactor * goalFactor)
-  const fmBrands: BrandId[] = !brief.channels.includes('fm') ? [] : brief.region === regions[1] ? ['hereti'] : brief.region === regions[0] ? ['tbilisi'] : ['hereti', 'tbilisi']
+  const fmBrands = brief.channels.includes('fm') ? regionalFM[brief.region] : []
   return { key, name: tariff.name, cost, within: cost <= brief.budget, daily: tariff.daily, regionFactor, goalFactor, fmBrands }
 }
 function makeSeed(): Demo {

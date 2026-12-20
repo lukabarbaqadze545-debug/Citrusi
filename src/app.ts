@@ -85,9 +85,10 @@ function schedule(brand: Brand) {
 function player(brand: BrandId) {
   return `<div class="player" id="player" aria-label="რადიოპლეერი">
     <button type="button" class="play-main" data-play aria-label="მოსმენა">${icon('play', 25)}</button>
-    <div class="track"><span class="track-status"><i></i> სადემონსტრაციო ეთერი</span><strong>${brands[brand].sound}</strong></div>
+    <div class="track"><span class="track-status"><i></i> ${brand === 'citrus' ? 'დემო აუდიო' : 'სადემონსტრაციო ეთერი'}</span><strong>${brands[brand].sound}</strong></div>
     ${waveform()}
     <div class="volume"><button class="bare" type="button" data-mute aria-label="ხმის გამორთვა">${icon('volume', 20)}</button><input type="range" min="0" max="100" value="${audio.muted ? 0 : audio.volume * 100}" aria-label="ხმის დონე" id="volume"></div>
+    ${brand === 'citrus' ? `<a class="citrus-live" href="${citrusOnline}">პირდაპირი ეთერი ${icon('diagonal', 14)}</a>` : ''}
   </div>`
 }
 function publicHeader(id: BrandId) {
@@ -97,7 +98,7 @@ function publicHeader(id: BrandId) {
     <nav class="site-nav" id="station-navigation" aria-label="სადგურის მენიუ">
       ${id === 'citrus' ? '<a href="#citrus/latest">უახლესი</a><a href="#citrus/popular">პოპულარული</a><a href="#citrus/engagement">ქვიზი</a><a href="#citrus/shows">გადაცემები</a><a href="#citrus/news">ძიება</a>' : `<a href="#${id}/news">${id === 'hereti' ? 'სიახლეები' : brand.section}</a><a href="#${id}/shows">გადაცემები</a><a href="#${id}/schedule">განრიგი</a>`}
     </nav>
-    <div class="station-actions"><a class="button button-outline station-ad" href="#${id}/advertise">${icon('ad', 17)} <span>განათავსე რეკლამა</span></a><button type="button" class="bare mobile-menu" data-menu aria-expanded="false" aria-controls="station-navigation" aria-label="მენიუ">${icon('menu')}</button></div>
+    <div class="station-actions"><a class="button button-outline station-ad" href="#${id}/advertise">${icon('ad', 17)} <span>${id === 'citrus' ? 'რეკლამა' : 'განათავსე რეკლამა'}</span></a><button type="button" class="bare mobile-menu" data-menu aria-expanded="false" aria-controls="station-navigation" aria-label="მენიუ">${icon('menu')}</button></div>
   </div></header>${id === 'citrus' ? citrusTopics() : ''}`
 }
 function publicPage(id: BrandId) {
@@ -205,8 +206,8 @@ function adForm(brand: BrandId) {
     <div class="fields-grid">
       <label>სატესტო დამკვეთი<select name="advertiser">${Object.entries(advertisers).map(([id, label]) => option(id, label)).join('')}</select></label>
       <label>კამპანიის მიზანი<select name="goal">${goals.map(goal => option(goal)).join('')}</select></label>
-      <label>რეგიონი<select name="region">${regions.map(region => option(region, region, brief!.region)).join('')}</select></label>
-      <label>ბიუჯეტი (₾)<input name="budget" type="number" min="1" max="1000000" step="1" value="${brief.budget}" required></label>
+      <label>სამიზნე რეგიონი<select name="region">${regions.map(region => option(region, region, brief!.region)).join('')}</select></label>
+      <label>სატესტო ბიუჯეტი (₾)<input name="budget" type="number" min="1" max="1000000" step="1" value="${brief.budget}" required></label>
       <label>ხანგრძლივობა (დღე)<input name="days" type="number" min="1" max="90" step="1" value="${brief.days}" required></label>
     </div>
     <fieldset class="channel-field"><legend>განთავსების არხები</legend><div class="channel-choices">
@@ -239,9 +240,11 @@ function renderQuote() {
   }
   const { tariffs } = loadDemo()
   const quote = quoteFor(current, tariffs)
-  target.innerHTML = `<div class="quote-title"><div><small>რეკომენდებული სატესტო პაკეტი</small><strong>${escapeHtml(quote.name)}</strong></div><b>${money(quote.cost)}</b></div>
+  target.innerHTML = `<div class="quote-title"><div><small>რეკომენდებული სატესტო პაკეტი · ${current.region}</small><strong>${escapeHtml(quote.name)}</strong></div><b>${money(quote.cost)}</b></div>
     <p>${escapeHtml(tariffs[quote.key].description)}</p>
-    <p class="quote-details">${money(quote.daily)} დღეში × ${current.days} დღე × ${quote.regionFactor} (რეგიონი) × ${quote.goalFactor} (მიზანი)${quote.fmBrands.length ? ` · FM: ${quote.fmBrands.map(id => brands[id].short).join(', ')}` : ''}</p>
+    <p class="quote-details">ილუსტრაციული ფასი · ${money(quote.daily)} დღეში × ${current.days} დღე × ${quote.regionFactor} (რეგიონი) × ${quote.goalFactor} (მიზანი)</p>
+    ${quote.fmBrands.length ? `<p class="quote-details">FM განთავსება: ${quote.fmBrands.map(id => brands[id].name).join(', ')}.</p>` : ''}
+    ${quote.fmBrands.includes('citrus') && coastalRegions.includes(current.region) ? `<p class="quote-details">FM რგოლი ვრცელდება სადგურის დაფარვის ზონაში: ${citrusCities}</p>` : ''}
     <p class="${quote.within ? 'within' : 'over'}">${icon(quote.within ? 'check' : 'ad', 15)} ${quote.within ? 'შეესაბამება შენს ბიუჯეტს' : `ბიუჯეტს აჭარბებს ${money(quote.cost - current.budget)}-ით. შეცვალე ბიუჯეტი, დღეები ან არხები.`}</p>`
   submit.disabled = !quote.within
 }
@@ -256,6 +259,7 @@ function sendRequest(form: HTMLFormElement) {
   openModal(`<div class="modal-head success">${modalClose()}<div class="success-icon">${icon('check', 31)}</div>${demoTag()}
     <h2 id="modal-title">სატესტო მოთხოვნა შექმნილია</h2>
     <p><strong>${order.id}</strong> · ${brands[current.brand].name}<br>${escapeHtml(quote.name)} · ${money(quote.cost)} · სატესტო</p>
+    ${onNetwork && coastalRegions.includes(order.region) ? '<p>ამ რეგიონის იმპორტისთვის Hereti Ads Manager-ის განახლებაა საჭირო. შეინახე მოთხოვნის JSON ფაილი.</p>' : ''}
     ${!storageAvailable ? '<p>ბრაუზერის შენახვა მიუწვდომელია. ჩანაწერი ხელმისაწვდომია გვერდის განახლებამდე.</p>' : ''}
     <div class="form-end"><a class="button primary" href="${requestDestination(order)}" data-close>მოთხოვნის ნახვა პანელში ${icon('arrows', 17)}</a><button type="button" class="button button-outline" data-export="${order.id}">JSON ჩამოტვირთვა</button></div>
   </div>`)
